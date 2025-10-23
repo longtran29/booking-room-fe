@@ -2,6 +2,18 @@
 
 A modern room booking system built with Next.js 14, React Query, and Django REST Framework. Features include room browsing, booking management, Stripe payment integration, and role-based access control.
 
+## Test Accounts
+
+For testing purposes, you can use the following accounts:
+
+**Regular User Account:**
+- Email: `longtran20014@gmail.com`
+- Password: `123456Long`
+
+**Staff/Admin Account:**
+- Email: `admin@gmail.com`
+- Password: `123456Long`
+
 ## Overview
 
 This application provides a complete room booking solution with:
