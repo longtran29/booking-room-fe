@@ -1,5 +1,7 @@
 # Room Booking Application
 
+**Live Demo:** https://fe-demmo.vercel.app/room/listing
+
 A modern room booking system built with Next.js 14, React Query, and Django REST Framework. Features include room browsing, booking management, Stripe payment integration, and role-based access control.
 
 ## Test Accounts
