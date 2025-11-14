@@ -128,6 +128,17 @@ export function useBooking(bookingId: string | null) {
   });
 }
 
+// Paginated bookings response
+export interface PaginatedBookingsResponse {
+  count: number;
+  page: number;
+  limit: number;
+  total_pages: number;
+  has_next: boolean;
+  has_previous: boolean;
+  bookings: BookingDetails[];
+}
+
 // Get all bookings (if userId provided, get user's bookings; otherwise get all bookings)
 export function useUserBookings(userId?: string | null) {
   return useQuery<BookingDetails[]>({
@@ -148,6 +159,29 @@ export function useUserBookings(userId?: string | null) {
 
       const data = await response.json();
       return data.bookings || [];
+    },
+  });
+}
+
+// Get paginated bookings with infinite scroll support
+export function usePaginatedBookings(page: number = 1, limit: number = 10, userId?: string | null) {
+  return useQuery<PaginatedBookingsResponse>({
+    queryKey: userId ? ["user-bookings-paginated", userId, page, limit] : ["all-bookings-paginated", page, limit],
+    queryFn: async () => {
+      // If userId is provided, fetch user-specific bookings; otherwise get all bookings
+      const endpoint = userId
+        ? `/user/${userId}/bookings?page=${page}&limit=${limit}`
+        : `/bookings/all?page=${page}&limit=${limit}`;
+
+      const response = await apiFetch(endpoint, {
+        requiresAuth: true,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch bookings");
+      }
+
+      return response.json();
     },
   });
 }

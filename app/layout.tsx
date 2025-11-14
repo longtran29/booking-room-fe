@@ -52,8 +52,49 @@ const playfairDisplay = Playfair({
 });
 
 export const metadata: Metadata = {
-  title: "booking_room App", // Placeholder for title
-  description: "booking_room", // Placeholder for description
+  title: {
+    default: "Premium Store - Quality Products & Exceptional Service",
+    template: "%s | Premium Store",
+  },
+  description: "Discover our curated collection of premium products. Shop the latest trends with unbeatable quality and exceptional customer service.",
+  keywords: ["premium products", "online store", "quality products", "shopping", "e-commerce"],
+  authors: [{ name: "Premium Store" }],
+  creator: "Premium Store",
+  publisher: "Premium Store",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Premium Store",
+    title: "Premium Store - Quality Products & Exceptional Service",
+    description: "Discover our curated collection of premium products",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Premium Store",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Premium Store - Quality Products & Exceptional Service",
+    description: "Discover our curated collection of premium products",
+    images: ["/og-image.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
